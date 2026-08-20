@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #070b12;
+  }
+  body {
+    @apply bg-void text-ink font-body antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.07), transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(20, 184, 166, 0.06), transparent 45%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.35);
+  }
+  *:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2a3a;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-panel/70 border border-edge backdrop-blur-xl;
+  }
+
+  .glass-panel {
+    @apply glass rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)];
+  }
+
+  .hud-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan px-4 py-2.5
+           font-body font-semibold text-void transition
+           hover:bg-cyan-soft active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-edge
+           bg-transparent px-4 py-2.5 font-body font-medium text-ink transition
+           hover:border-cyan/50 hover:text-cyan active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-edge bg-void/60 px-3.5 py-2.5 font-body text-ink
+           placeholder:text-ink-muted/70 outline-none transition focus:border-cyan/60;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px]
+           uppercase tracking-wide;
+  }
+  .badge-fight { @apply badge bg-alert/15 text-alert-soft border border-alert/40; }
+  .badge-weapon { @apply badge bg-alert/25 text-alert-soft border border-alert/60; }
+  .badge-intrusion { @apply badge bg-amber/15 text-amber border border-amber/40; }
+  .badge-abandoned_object { @apply badge bg-teal/15 text-teal border border-teal/40; }
+
+  /* Signature element: a scanning sweep line across live-monitored camera
+     tiles, echoing a radar / thermal-surveillance readout. Only plays while
+     a feed is actively streaming, giving a legible "this is live" signal
+     that a static screenshot can't fake. */
+  .scan-overlay {
+    @apply pointer-events-none absolute inset-0 overflow-hidden rounded-xl;
+  }
+  .scan-line {
+    @apply absolute left-0 right-0 h-16 animate-scan;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(34, 211, 238, 0.18),
+      transparent
+    );
+  }
+
+  .live-dot {
+    @apply relative h-2 w-2 rounded-full bg-cyan;
+  }
+  .live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full animate-pulseRing;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan, .animate-pulseRing {
+    animation: none !important;
+  }
+}

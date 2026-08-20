@@ -1,0 +1,37 @@
+#! frontend-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: frontend
+    namespace: smartvision
+    labels:
+        com.docker.compose.project: smartvision
+        com.docker.compose.service: frontend
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: smartvision
+            com.docker.compose.service: frontend
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: smartvision
+                com.docker.compose.service: frontend
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: frontend
+                  image: smartvision-frontend
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                    - name: frontend-2019
+                      containerPort: 2019
+                    - name: frontend-443
+                      containerPort: 443
+                    - name: frontend-80
+                      containerPort: 80

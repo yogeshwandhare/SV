@@ -1,0 +1,8 @@
+#! 0-smartvision-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: smartvision
+    labels:
+        com.docker.compose.project: smartvision

@@ -1,0 +1,27 @@
+# check if there is at least one published port
+
+#! frontend-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: frontend-published
+    namespace: smartvision
+    labels:
+        com.docker.compose.project: smartvision
+        com.docker.compose.service: frontend
+spec:
+    selector:
+        com.docker.compose.project: smartvision
+        com.docker.compose.service: frontend
+    ports:
+        - name: frontend-80
+          port: 80
+          protocol: TCP
+          targetPort: frontend-80
+        - name: frontend-443
+          port: 443
+          protocol: TCP
+          targetPort: frontend-443
+
+# check if there is at least one published port

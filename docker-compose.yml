@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+    volumes:
+      - snapshots:/app/storage/snapshots
+      - ./backend/models:/app/models:ro
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_PUBLIC_URL: ${PUBLIC_BASE_URL:-}
+    restart: unless-stopped
+    ports:
+      - "8443:443"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  snapshots:

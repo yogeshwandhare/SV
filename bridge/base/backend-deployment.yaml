@@ -1,0 +1,79 @@
+#! backend-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: backend
+    namespace: smartvision
+    labels:
+        com.docker.compose.project: smartvision
+        com.docker.compose.service: backend
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: smartvision
+            com.docker.compose.service: backend
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: smartvision
+                com.docker.compose.service: backend
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: backend
+                  image: smartvision-backend
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: ABANDONED_THRESHOLD_SECONDS
+                      value: "25"
+                    - name: ADMIN_PASSWORD
+                      value: "goodpassword420"
+                    - name: ADMIN_USERNAME
+                      value: "adminyoyo"
+                    - name: ALERT_COOLDOWN_SECONDS
+                      value: "45"
+                    - name: ALERT_EMAIL_TO
+                      value: "security-team@example.com"
+                    - name: DETECTION_CONF
+                      value: "0.45"
+                    - name: DETECTION_MODEL
+                      value: "yolo26n.pt"
+                    - name: FIGHT_SUSTAIN_FRAMES
+                      value: "3"
+                    - name: FIGHT_VELOCITY_THRESHOLD
+                      value: "55.0"
+                    - name: FRAME_SKIP
+                      value: "1"
+                    - name: JWT_SECRET
+                      value: "replace-with-a-long-random-string"
+                    - name: MONGO_URI
+                      value: "mongodb://mongo:27017"
+                    - name: POSE_MODEL
+                      value: "yolo26n-pose.pt"
+                    - name: SMTP_ENABLED
+                      value: "false"
+                    - name: SMTP_FROM
+                      value: "your-alert-account@gmail.com"
+                    - name: SMTP_HOST
+                      value: "smtp.gmail.com"
+                    - name: SMTP_PASSWORD
+                      value: "your-16-char-app-password"
+                    - name: SMTP_PORT
+                      value: "587"
+                    - name: SMTP_USER
+                      value: "your-alert-account@gmail.com"
+                  ports:
+                    - name: backend-8000
+                      containerPort: 8000
+                  volumeMounts:
+                    - name: app-storage-snapshots
+                      mountPath: /app/storage/snapshots
+            volumes:
+                - name: app-storage-snapshots
+                  persistentVolumeClaim:
+                    claimName: backend-snapshots

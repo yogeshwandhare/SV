@@ -1,0 +1,40 @@
+{
+	# Self-signed "internal" TLS by default so the phone camera page (which
+	# requires a secure context) works out of the box on a LAN IP with no
+	# domain. Browsers will show a one-time "not secure" warning to click
+	# through -- see README.md for a real trusted-HTTPS option via a free
+	# Cloudflare Tunnel if you'd rather avoid that.
+	auto_https disable_redirects
+}
+
+:80 {
+	redir https://{host}{uri} permanent
+}
+
+:443 {
+	tls internal {
+		on_demand
+	}
+	encode gzip
+
+	@api path /api/*
+	handle @api {
+		reverse_proxy backend:8000
+	}
+
+	@ws path /ws/*
+	handle @ws {
+		reverse_proxy backend:8000
+	}
+
+	@snapshots path /snapshots/*
+	handle @snapshots {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
